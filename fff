@@ -1,0 +1,17 @@
+import csv
+from statistics import mean, median
+
+data = []
+with open('employees.csv', mode='r', encoding='utf-8') as file:
+    reader = csv.DictReader(file)
+    data = list(reader)
+
+if not data:
+    print("Файл пуст")
+else:
+    num_obsh = len(data)
+    print(f'Общее число записей: {num_obsh}')
+
+    salaries = [float(row['Salary']) for row in data]
+    salary = mean(salaries)
+    print(f"Средняя зарплата: ${salary:.2f}")
